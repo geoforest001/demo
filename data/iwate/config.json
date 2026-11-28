@@ -4,6 +4,17 @@
   "zoom": 13,
   "layers": [
     {
+      "name": "AI盛土",
+      "type": "pmtiles",
+      "url": "data/iwate/ai_morido.pmtiles",
+      "dataLayer": "ai_morido",
+      "geometryType": "polygon",
+      "strokeColor": "#ebff00",
+      "fillColor": "rgba(235,255,0,0.3)",
+      "fillOpacity": 0.3,
+      "strokeWidth": 1.5
+    },
+    {
       "name": "AI道路",
       "type": "pmtiles",
       "url": "data/iwate/ai_road.pmtiles",
@@ -19,17 +30,6 @@
       "dataLayer": "valley",
       "geometryType": "line",
       "strokeColor": "#1b5ea8",
-      "strokeWidth": 1.5
-    },
-    {
-      "name": "AI盛土",
-      "type": "pmtiles",
-      "url": "data/iwate/ai_morido.pmtiles",
-      "dataLayer": "ai_morido",
-      "geometryType": "polygon",
-      "strokeColor": "#ebff00",
-      "fillColor": "rgba(235,255,0,0.3)",
-      "fillOpacity": 0.3,
       "strokeWidth": 1.5
     },
     {
