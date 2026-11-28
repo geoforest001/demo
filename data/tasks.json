@@ -1,7 +1,7 @@
 [
   { "id": "長野県_上伊那", "name": "長野県_上伊那", "icon": "📁" },
   { "id": "iwate", "name": "岩手", "icon": "📁" },
-  { "id": "石川_加賀", "name": "BRIDGE_石川_加賀", "icon": "📁" },
+  { "id": "石川_加賀", "name": "石川_加賀", "icon": "📁" },
   { "id": "石川_能登", "name": "BRIDGE_石川_能登", "icon": "📁" },
   { "id": "BRIDGE", "name": "BRIDGE_上伊那", "icon": "📁" }
 ]
