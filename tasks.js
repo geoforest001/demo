@@ -180,17 +180,18 @@ async function _loadTask(taskId, listDiv) {
       window.pmLayers[regName] = { layer: built[k].layer, dataLayer: built[k].lc.dataLayer };
       _taskPmLayerNames.push(regName);
       if (built[k].lc.popupFields && built[k].lc.popupFields.length) {
-        (function(fs, n) {
+        (function(fs, labels, n) {
           window.taskPopupHandlers = window.taskPopupHandlers || {};
           window.taskPopupHandlers[n] = function(props) {
             var rows = fs.map(function(f) {
               var v = props[f];
               if (v == null || v === '') return '';
-              return '<tr><th>' + f + '</th><td>' + v + '</td></tr>';
+              var label = (labels && labels[f]) || f;
+              return '<tr><th>' + label + '</th><td>' + v + '</td></tr>';
             }).filter(Boolean).join('');
             return rows ? '<table class="xl-popup">' + rows + '</table>' : null;
           };
-        })(built[k].lc.popupFields, regName);
+        })(built[k].lc.popupFields, built[k].lc.popupLabels || {}, regName);
       }
     }
   }

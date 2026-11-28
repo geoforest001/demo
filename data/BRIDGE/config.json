@@ -11,6 +11,7 @@
       "geometryType": "polygon",
       "popup": true,
       "popupFields": ["最大盛土高", "推定盛土量", "流下建物数", "max_year"],
+      "popupLabels": {"max_year": "最終盛土年（推定）"},
       "strokeColor": "#f8e415",
       "fillColor": "rgba(248,228,21,0.3)",
       "fillOpacity": 0.3,
