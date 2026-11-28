@@ -1,4 +1,4 @@
-const SW_VER = 'v46';
+const SW_VER = 'v47';
 const STATIC_CACHE  = `miyagi-static-${SW_VER}`;
 const DATA_CACHE    = `miyagi-data-${SW_VER}`;
 const TILE_CACHE    = `miyagi-tiles-${SW_VER}`;

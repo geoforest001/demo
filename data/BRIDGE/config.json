@@ -1,0 +1,47 @@
+{
+  "name": "BRIDGE",
+  "center": [35.633, 137.856],
+  "zoom": 10,
+  "layers": [
+    {
+      "name": "AI盛土",
+      "type": "pmtiles",
+      "url": "data/BRIDGE/ai_morid.pmtiles",
+      "dataLayer": "ai_morid",
+      "geometryType": "polygon",
+      "strokeColor": "#f8e415",
+      "fillColor": "rgba(248,228,21,0.3)",
+      "fillOpacity": 0.3,
+      "strokeWidth": 1.5
+    },
+    {
+      "name": "交差建物ポリゴン",
+      "type": "pmtiles",
+      "url": "data/BRIDGE/kousaten_bldg.pmtiles",
+      "dataLayer": "kousaten_bldg",
+      "geometryType": "polygon",
+      "strokeColor": "#e31a1c",
+      "fillColor": "rgba(227,26,28,0.3)",
+      "fillOpacity": 0.3,
+      "strokeWidth": 1.5
+    },
+    {
+      "name": "流向ライン5m",
+      "type": "pmtiles",
+      "url": "data/BRIDGE/ryukou_line.pmtiles",
+      "dataLayer": "ryukou_line",
+      "geometryType": "line",
+      "strokeColor": "#e2c6e9",
+      "strokeWidth": 1.5
+    },
+    {
+      "name": "流向方向ライン5m",
+      "type": "pmtiles",
+      "url": "data/BRIDGE/ryuko_direction.pmtiles",
+      "dataLayer": "ryuko_direction",
+      "geometryType": "line",
+      "strokeColor": "#a6cee3",
+      "strokeWidth": 1.5
+    }
+  ]
+}
