@@ -31,7 +31,7 @@
       "url": "data/BRIDGE/ryuko_direction.pmtiles",
       "dataLayer": "ryuko_direction",
       "geometryType": "line",
-      "strokeColor": "#a6cee3",
+      "strokeColor": "#1565c0",
       "strokeWidth": 3
     },
     {
