@@ -1170,12 +1170,12 @@ function _addWaypoint(latlng, comment, photoData) {
   if (hasPhoto) {
     var photoIcon = L.divIcon({
       html: '<svg width="32" height="40" viewBox="0 0 32 40"><path d="M16 0C8 0 2 6.3 2 14c0 10 14 26 14 26s14-16 14-26C30 6.3 24 0 16 0z" fill="#1565c0" stroke="white" stroke-width="1.5"/><text x="16" y="20" text-anchor="middle" font-size="13" fill="white">📷</text></svg>',
-      className: '', iconSize: [32, 40], iconAnchor: [16, 40]
+      className: '', iconSize: [32, 40], iconAnchor: [16, 40], popupAnchor: [0, -38]
     });
     marker = L.marker([latlng.lat, latlng.lng], { icon: photoIcon, pane: 'gpxPane' }).addTo(map);
   } else {
     var pinIcon = L.divIcon({
-      html: '📍', className: 'emoji-marker', iconSize: [28, 28], iconAnchor: [14, 28]
+      html: '📍', className: 'emoji-marker', iconSize: [28, 28], iconAnchor: [14, 28], popupAnchor: [0, -28]
     });
     marker = L.marker([latlng.lat, latlng.lng], { icon: pinIcon, pane: 'gpxPane' }).addTo(map);
   }
@@ -1840,7 +1840,7 @@ async function _processPhotoFiles(files) {
           const lng = dmsToDecimal(gps[piexif.GPSIFD.GPSLongitude], gps[piexif.GPSIFD.GPSLongitudeRef]);
           const imgURL = URL.createObjectURL(file);
           const marker = L.marker([lat, lng], {
-            icon: L.divIcon({ html: '<div style="font-size:22px;margin:-22px 0 0 -11px">🖼️</div>', iconSize: [22,22], className: '' })
+            icon: L.divIcon({ html: '<div style="font-size:22px;margin:-22px 0 0 -11px">🖼️</div>', iconSize: [22,22], className: '', popupAnchor: [0, -30] })
           }).addTo(map).bindPopup(`
             <div style="text-align:center">
               <img src="${imgURL}" class="photo-thumb" onclick="openPhoto('${imgURL}')"><br>

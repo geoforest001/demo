@@ -251,20 +251,20 @@ map.on('click', function(e) {
         : '<tr><td colspan="2" style="color:#aaa;font-size:11px">（Excelにデータなし）</td></tr>';
       var content = '<table class="xl-popup">' + geoRows +
         '<tr><td colspan="2" class="xl-sep">── Excel データ ──</td></tr>' + xlRows + '</table>';
-      L.popup({ maxWidth: 280 }).setLatLng(e.latlng).setContent(content).openOn(map);
+      L.popup({ maxWidth: 280, offset: L.point(0, -10) }).setLatLng(e.latlng).setContent(content).openOn(map);
       break;
     }
 
     /* 通常クリック: レイヤ別フォーマットポップアップ */
     var custom = window.makeLayerPopup && window.makeLayerPopup(name, props);
     if (custom) {
-      L.popup({ maxWidth: 280 }).setLatLng(e.latlng).setContent(custom).openOn(map);
+      L.popup({ maxWidth: 280, offset: L.point(0, -10) }).setLatLng(e.latlng).setContent(custom).openOn(map);
     } else {
       var rows = Object.entries(props)
         .filter(function(kv) { return kv[1] != null && kv[1] !== ''; })
         .map(function(kv) { return '<tr><th>' + _esc(kv[0]) + '</th><td>' + _esc(String(kv[1])) + '</td></tr>'; })
         .join('');
-      L.popup({ maxWidth: 280 }).setLatLng(e.latlng)
+      L.popup({ maxWidth: 280, offset: L.point(0, -10) }).setLatLng(e.latlng)
         .setContent('<table class="xl-popup">' + rows + '</table>').openOn(map);
     }
     break;
