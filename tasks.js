@@ -3,6 +3,19 @@
 var _taskActiveLayers = [];
 var _taskPmLayerNames = [];
 
+/* makeLayerPopup をラップして task レイヤのカスタムポップアップを差し込む */
+var _taskPopupHooked = false;
+function _ensureTaskPopupHook() {
+  if (_taskPopupHooked) return;
+  _taskPopupHooked = true;
+  var orig = window.makeLayerPopup || function() { return null; };
+  window.makeLayerPopup = function(name, props) {
+    var handler = window.taskPopupHandlers && window.taskPopupHandlers[name];
+    if (handler) return handler(props);
+    return orig(name, props);
+  };
+}
+
 /* overlaysDiv に業務セレクターを追加（renderLayerControl から呼ぶ） */
 async function initTaskSelector(overlaysDiv) {
   var sep = document.createElement('div');
@@ -53,7 +66,10 @@ function _clearTaskLayers(listDiv) {
   _taskActiveLayers = [];
   if (listDiv) listDiv.innerHTML = '';
   window.attrActiveLayer = null;
-  _taskPmLayerNames.forEach(function(n) { if (window.pmLayers) delete window.pmLayers[n]; });
+  _taskPmLayerNames.forEach(function(n) {
+    if (window.pmLayers) delete window.pmLayers[n];
+    if (window.taskPopupHandlers) delete window.taskPopupHandlers[n];
+  });
   _taskPmLayerNames = [];
 }
 
@@ -158,10 +174,24 @@ async function _loadTask(taskId, listDiv) {
     if (!built[k].layer) continue;
     _taskAddRow(listDiv, built[k].lc, built[k].layer);
     if (built[k].lc.popup && built[k].lc.dataLayer) {
+      _ensureTaskPopupHook();
       window.pmLayers = window.pmLayers || {};
       var regName = built[k].lc.name;
       window.pmLayers[regName] = { layer: built[k].layer, dataLayer: built[k].lc.dataLayer };
       _taskPmLayerNames.push(regName);
+      if (built[k].lc.popupFields && built[k].lc.popupFields.length) {
+        (function(fs, n) {
+          window.taskPopupHandlers = window.taskPopupHandlers || {};
+          window.taskPopupHandlers[n] = function(props) {
+            var rows = fs.map(function(f) {
+              var v = props[f];
+              if (v == null || v === '') return '';
+              return '<tr><th>' + f + '</th><td>' + v + '</td></tr>';
+            }).filter(Boolean).join('');
+            return rows ? '<table class="xl-popup">' + rows + '</table>' : null;
+          };
+        })(built[k].lc.popupFields, regName);
+      }
     }
   }
 
