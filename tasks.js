@@ -120,7 +120,9 @@ async function _loadTask(taskId, listDiv) {
   if (!layers.length) { toast('レイヤが定義されていません', 2500); return; }
   toast((cfg.name || taskId) + ' を読み込み中...', 10000);
 
+  // レイヤを生成（config 順 = UI 表示順: 上が前面）
   var bounds = null;
+  var built = [];
   for (var i = 0; i < layers.length; i++) {
     var lc = layers[i];
     var layer = null;
@@ -139,12 +141,19 @@ async function _loadTask(taskId, listDiv) {
     } catch (e) {
       console.error('[tasks] ' + lc.name, e);
       toast(lc.name + ' の読み込みに失敗', 2000);
-      continue;
     }
-    if (!layer) continue;
-    layer.addTo(map);
-    _taskActiveLayers.push(layer);
-    _taskAddRow(listDiv, lc, layer);
+    built.push({ lc: lc, layer: layer });
+  }
+  // 末尾から addTo → config 先頭レイヤが最前面
+  for (var j = built.length - 1; j >= 0; j--) {
+    if (!built[j].layer) continue;
+    built[j].layer.addTo(map);
+    _taskActiveLayers.push(built[j].layer);
+  }
+  // UI 行は config 順（上が前面）
+  for (var k = 0; k < built.length; k++) {
+    if (!built[k].layer) continue;
+    _taskAddRow(listDiv, built[k].lc, built[k].layer);
   }
 
   if (cfg.center) {

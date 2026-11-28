@@ -26,6 +26,15 @@
       "strokeWidth": 1.5
     },
     {
+      "name": "流向方向ライン5m",
+      "type": "pmtiles",
+      "url": "data/BRIDGE/ryuko_direction.pmtiles",
+      "dataLayer": "ryuko_direction",
+      "geometryType": "line",
+      "strokeColor": "#a6cee3",
+      "strokeWidth": 3
+    },
+    {
       "name": "流行ライン（20mバッファ）",
       "type": "pmtiles",
       "url": "data/BRIDGE/ryukou_line.pmtiles",
@@ -35,15 +44,6 @@
       "fillColor": "rgba(155,89,182,0.4)",
       "fillOpacity": 0.4,
       "strokeWidth": 1
-    },
-    {
-      "name": "流向方向ライン5m",
-      "type": "pmtiles",
-      "url": "data/BRIDGE/ryuko_direction.pmtiles",
-      "dataLayer": "ryuko_direction",
-      "geometryType": "line",
-      "strokeColor": "#a6cee3",
-      "strokeWidth": 3
     }
   ]
 }
