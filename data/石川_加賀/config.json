@@ -4,22 +4,13 @@
   "zoom": 13,
   "layers": [
     {
-      "name": "CS立体図",
-      "type": "raster",
-      "url": "data/石川_加賀/cs.pmtiles",
-      "opacity": 1.0
-    },
-    {
-      "name": "SHC（r100）",
-      "type": "raster",
-      "url": "data/石川_加賀/shc_r100.pmtiles",
-      "opacity": 0.3
-    },
-    {
-      "name": "谷密度",
-      "type": "raster",
-      "url": "data/石川_加賀/tanimitsu.pmtiles",
-      "opacity": 0.3
+      "name": "AI道路",
+      "type": "pmtiles",
+      "url": "data/石川_加賀/ai_road.pmtiles",
+      "dataLayer": "ai_road",
+      "geometryType": "line",
+      "strokeColor": "#7bf1a3",
+      "strokeWidth": 2
     },
     {
       "name": "谷線",
@@ -52,13 +43,22 @@
       "strokeWidth": 1
     },
     {
-      "name": "AI道路",
-      "type": "pmtiles",
-      "url": "data/石川_加賀/ai_road.pmtiles",
-      "dataLayer": "ai_road",
-      "geometryType": "line",
-      "strokeColor": "#7bf1a3",
-      "strokeWidth": 2
+      "name": "谷密度",
+      "type": "raster",
+      "url": "data/石川_加賀/tanimitsu.pmtiles",
+      "opacity": 0.3
+    },
+    {
+      "name": "SHC（r100）",
+      "type": "raster",
+      "url": "data/石川_加賀/shc_r100.pmtiles",
+      "opacity": 0.3
+    },
+    {
+      "name": "CS立体図",
+      "type": "raster",
+      "url": "data/石川_加賀/cs.pmtiles",
+      "opacity": 1.0
     }
   ]
 }
