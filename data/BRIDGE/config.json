@@ -26,13 +26,15 @@
       "strokeWidth": 1.5
     },
     {
-      "name": "流向ライン5m",
+      "name": "流行ライン（20mバッファ）",
       "type": "pmtiles",
       "url": "data/BRIDGE/ryukou_line.pmtiles",
       "dataLayer": "ryukou_line",
-      "geometryType": "line",
-      "strokeColor": "#e2c6e9",
-      "strokeWidth": 1.5
+      "geometryType": "polygon",
+      "strokeColor": "#9b59b6",
+      "fillColor": "rgba(155,89,182,0.4)",
+      "fillOpacity": 0.4,
+      "strokeWidth": 1
     },
     {
       "name": "流向方向ライン5m",
