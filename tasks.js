@@ -1,6 +1,7 @@
 /* ─── 業務レイヤ機能 ─── */
 
 var _taskActiveLayers = [];
+var _taskPmLayerNames = [];
 
 /* overlaysDiv に業務セレクターを追加（renderLayerControl から呼ぶ） */
 async function initTaskSelector(overlaysDiv) {
@@ -52,6 +53,8 @@ function _clearTaskLayers(listDiv) {
   _taskActiveLayers = [];
   if (listDiv) listDiv.innerHTML = '';
   window.attrActiveLayer = null;
+  _taskPmLayerNames.forEach(function(n) { if (window.pmLayers) delete window.pmLayers[n]; });
+  _taskPmLayerNames = [];
 }
 
 /* 長野県_上伊那: _BRIDGE_LAYERS を業務レイヤとして表示 */
@@ -150,10 +153,16 @@ async function _loadTask(taskId, listDiv) {
     built[j].layer.addTo(map);
     _taskActiveLayers.push(built[j].layer);
   }
-  // UI 行は config 順（上が前面）
+  // UI 行は config 順（上が前面）、popup:true のレイヤは pmLayers に登録
   for (var k = 0; k < built.length; k++) {
     if (!built[k].layer) continue;
     _taskAddRow(listDiv, built[k].lc, built[k].layer);
+    if (built[k].lc.popup && built[k].lc.dataLayer) {
+      window.pmLayers = window.pmLayers || {};
+      var regName = built[k].lc.name;
+      window.pmLayers[regName] = { layer: built[k].layer, dataLayer: built[k].lc.dataLayer };
+      _taskPmLayerNames.push(regName);
+    }
   }
 
   if (cfg.center) {

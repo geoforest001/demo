@@ -9,6 +9,7 @@
       "url": "data/BRIDGE/ai_morid.pmtiles",
       "dataLayer": "ai_morid",
       "geometryType": "polygon",
+      "popup": true,
       "strokeColor": "#f8e415",
       "fillColor": "rgba(248,228,21,0.3)",
       "fillOpacity": 0.3,
